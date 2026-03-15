@@ -31,13 +31,20 @@ class Processor {
         val id = generateId()
 
         val newBook = Book(id, name, author, genre, numPags, coverType)
-        val isValid = newBook.validate(name, author, genre, numPags, coverType) // não é a melhor forma, mas para simplificar repliquei a validação
+        val isValid = newBook.validate(name, author, genre, numPags, coverType) // não é a melhor forma,
+                                                                // mas para simplificar repliquei a validação
 
         if (!isValid) return
         bookList.add(newBook)
+        println("Livro adicionado com sucesso.")
     }
 
     private fun listAll() {
+        if (bookList.isEmpty()) {
+            println("Sem resultados pra busca.")
+            return
+        }
+
         println("Lista de livros cadastrados:")
         bookList.forEach{
             println(it)
@@ -134,6 +141,10 @@ class Processor {
     }
 
     private fun displayBooks(books: MutableList<Book>) {
+        if (books.isEmpty()) {
+            println("Sem resultados pra busca.")
+            return
+        }
         println("Resultados da busca:")
         books.forEach{
             println(it)
