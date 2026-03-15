@@ -18,10 +18,11 @@ class Menu(processor: Processor) {
             val isValidInput = validateInput(option)
             if (!isValidInput) break
             process(option)
-        } while (option != 0)
+            val restart = verifyContinue()
+        } while (option != 0 && restart != 0)
     }
 
-    fun displayMenu() {
+    private fun displayMenu() {
         println("********************** BEM-VINDO **********************")
         println("Aplicação para CRUD de objeto: Livro (Book)")
         println("Selecione uma opção abaixo:")
@@ -52,4 +53,10 @@ class Menu(processor: Processor) {
         processor?.process(option)
     }
 
+    private fun verifyContinue() : Int {
+        val input = Scanner(System.`in`)
+        println("Deseja continuar? 1 - Sim. 0 - Não.")
+        val choice = input.nextInt()
+        return choice
+    }
 }
