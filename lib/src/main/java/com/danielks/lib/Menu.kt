@@ -48,7 +48,6 @@ class Menu(processor: Processor) {
         return true
     }
 
-
     private fun process(option : Int) {
         processor?.process(option)
     }
