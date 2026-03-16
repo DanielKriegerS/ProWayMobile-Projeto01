@@ -54,8 +54,12 @@ class Menu(processor: Processor) {
 
     private fun verifyContinue() : Int {
         val input = Scanner(System.`in`)
-        println("Deseja continuar? 1 - Sim. 0 - Não.")
-        val choice = input.nextInt()
-        return choice
+        println("Deseja continuar? 0 - Não. Outros - Sim")
+        val choice = input.nextLine()
+
+        return when {
+            choice.toIntOrNull() != null -> choice.toInt()
+            else -> 1
+        }
     }
 }
